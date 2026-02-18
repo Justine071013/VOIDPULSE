@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIDPULSE</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron',sans-serif;}
+body{background:#000;color:#fff;overflow:hidden;}
+canvas{position:fixed;top:0;left:0;z-index:0;}
+.page{display:none;position:absolute;width:100%;height:100vh;overflow:auto;z-index:1;padding:30px 20px;}
+.active{display:flex;justify-content:flex-start;align-items:center;flex-direction:column;}
+.card{width:100%;max-width:430px;background:linear-gradient(180deg,#0e0e0e,#000);border-radius:35px;padding:30px 25px;border:3px solid #fff;box-shadow:0 0 30px #fff,0 0 80px rgba(255,255,255,0.4);text-align:center;margin:15px auto;}
+.mid-text{font-size:20px;letter-spacing:2px;margin:5px 0;text-align:center;}
+.small-text{font-size:18px;letter-spacing:2px;margin:5px 0;text-align:center;}
+.support{display:flex;justify-content:space-between;margin:20px 0 15px;font-size:13px;width:100%;max-width:430px;}
+.green{color:#00ff7f;}
+.discord{background:linear-gradient(90deg,#5865F2,#7b8cff);border:none;border-radius:25px;padding:16px;font-weight:bold;font-size:15px;width:100%;margin:20px 0;cursor:pointer;box-shadow:0 0 25px rgba(120,140,255,0.8);transition:0.3s;}
+.discord:hover{transform:scale(1.05);}
+.nav{background:#111;border:2px solid #fff;border-radius:22px;padding:18px;margin:12px 0;cursor:pointer;font-weight:bold;box-shadow:0 0 20px rgba(255,255,255,0.6);transition:0.3s;text-align:center;}
+.nav:hover{background:#fff;color:#000;}
+.back{position:absolute;top:20px;left:20px;border:2px solid #fff;padding:8px 18px;border-radius:20px;cursor:pointer;}
+.glow-card{background:#0a0a0a;border-radius:25px;border:2px solid #fff;padding:20px;margin:15px auto;width:95%;max-width:450px;box-shadow:0 0 30px rgba(255,255,255,0.6);cursor:pointer;transition:0.3s;text-align:center;}
+.glow-card:hover{transform:scale(1.03);}
+.tools-wrap{display:flex;flex-direction:column;align-items:center;}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div id="home" class="page active">
+  <div class="card">
+    <div class="mid-text">VOIDPULSE</div>
+    <div class="mid-text">MAIN</div>
+    <div class="small-text">GENERATOR</div>
+    <div class="support">
+      <div>TIKTOK<br><span class="green">SUPPORTED</span></div>
+      <div>CHROME<br><span class="green">SUPPORTED</span></div>
+    </div>
+    <button class="discord" onclick="window.open('https://discord.gg/8f6knu4Rt7','_blank')">JOIN DISCORD</button>
+    <div class="tools-wrap">
+      <div class="nav" onclick="showPage('website')">WEBSITE</div>
+      <div class="nav" onclick="showPage('tools')">TOOLS</div>
+      <div class="nav" onclick="showPage('tutorials')">TUTORIALS</div>
+    </div>
+  </div>
+</div>
+
+<div id="website" class="page">
+  <div class="back" onclick="showPage('home')">← BACK</div>
+  <div class="tools-wrap">
+    <div class="glow-card" onclick="window.open('https://www.logged.tg/auth/voidpulse','_blank')">MAIN SITE<br><br>Injuries</div>
+    <div class="glow-card" onclick="window.open('https://immortal.rs/?code=ODY5NDc3MzE2NTYyMTk0Nzg2MF80NDgwNzY0MDk2OTAwMTI1MTU=','_blank')">Immortal</div>
+    <div class="glow-card" onclick="window.open('https://shockify.st/?code=NDQ4MDc2NDA5NjkwMDEyNTE1','_blank')">Shockify</div>
+    <div class="glow-card" onclick="window.open('https://app.beamers.si/u/VOIDPULSE','_blank')">Splunk</div>
+  </div>
+</div>
+
+<div id="tools" class="page">
+  <div class="back" onclick="showPage('home')">← BACK</div>
+  <div class="tools-wrap">
+    <div class="glow-card">HiderLink</div>
+    <div class="glow-card">Refresher</div>
+  </div>
+</div>
+
+<div id="tutorials" class="page">
+  <div class="back" onclick="showPage('home')">← BACK</div>
+  <div class="tools-wrap">
+    <div class="glow-card">How to make link</div>
+    <div class="glow-card">How to use cookie extension</div>
+    <div class="glow-card">How to refresh</div>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+const canvas=document.getElementById("snow");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let snow=[];
+for(let i=0;i<150;i++){
+  snow.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*3+1,d:Math.random()*1});
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  ctx.beginPath();
+  for(let i=0;i<snow.length;i++){
+    let f=snow[i];
+    ctx.moveTo(f.x,f.y);
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true);
+  }
+  ctx.fill();
+  move();
+}
+function move(){
+  for(let i=0;i<snow.length;i++){
+    let f=snow[i];
+    f.y+=f.d+1;
+    if(f.y>canvas.height){f.y=0;f.x=Math.random()*canvas.width;}
+  }
+}
+setInterval(draw,30);
+</script>
+</body>
+</html>
